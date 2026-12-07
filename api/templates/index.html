@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a12">
+  <title>Words of Deception</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<main class="app-shell">
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">◈</span> WORDS <span class="brand-muted">OF DECEPTION</span></a><span class="live-pill"><i></i> PARTY GAME</span></header>
+  <section id="home-screen" class="screen active">
+    <div class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> A GAME OF WORDS & BLUFFS</div>
+      <h1>Say the right word.<br><span>Hide the truth.</span></h1>
+      <p class="hero-copy">Everyone knows the word. Except one. Can you spot the imposter before they blend in?</p>
+      <div class="home-actions">
+        <button class="btn btn-primary" id="show-create">Create a room <span>↗</span></button>
+        <button class="btn btn-secondary" id="show-join">Join a room</button>
+      </div>
+      <div class="feature-strip"><span>✦ 4–10 players</span><span>✦ No accounts</span><span>✦ Play together, anywhere</span></div>
+    </div>
+    <div class="how-card"><div class="how-icon">◉</div><div><strong>One secret. One imposter.</strong><p>Get your private word, take turns sharing clues, then vote for the player who doesn't belong.</p></div></div>
+  </section>
+
+  <section id="create-screen" class="screen narrow">
+    <button class="back-link" data-back>← Back</button><div class="section-kicker">NEW GAME</div><h2>Create your room</h2><p class="muted">Set up the game. Your friends can join with a room code.</p>
+    <label>Your nickname</label><input id="create-name" maxlength="18" placeholder="e.g. Alex" autocomplete="nickname">
+    <button class="btn btn-primary full" id="create-room">Create room <span>↗</span></button>
+  </section>
+
+  <section id="join-screen" class="screen narrow">
+    <button class="back-link" data-back>← Back</button><div class="section-kicker">JOIN GAME</div><h2>Enter the room</h2><p class="muted">Ask the host for the six-character room code.</p>
+    <label>Your nickname</label><input id="join-name" maxlength="18" placeholder="e.g. Sam" autocomplete="nickname">
+    <label>Room code</label><input id="room-code-input" class="code-input" maxlength="6" placeholder="ABC123" autocapitalize="characters">
+    <button class="btn btn-primary full" id="join-room">Join room <span>↗</span></button>
+  </section>
+
+  <section id="lobby-screen" class="screen">
+    <div class="room-heading"><div><div class="section-kicker">ROOM LOBBY</div><h2>Waiting for players</h2></div><div class="room-code"><small>ROOM CODE</small><button id="copy-code">------ ⧉</button></div></div>
+    <div class="lobby-grid">
+      <div class="panel players-panel"><div class="panel-head"><div><h3>Players <span id="player-count">0/10</span></h3><p class="muted">Invite your friends to join</p></div><span class="status-dot">● LIVE</span></div><div id="player-list" class="player-list"></div><button class="btn btn-secondary full invite-btn" id="copy-invite">Copy invite link</button></div>
+      <div class="panel settings-panel"><div class="panel-head"><div><h3>Game settings</h3><p class="muted">Host controls</p></div><span class="host-tag">HOST</span></div>
+        <label>Word category</label><select id="category"><option>Random</option><option>Animals</option><option>People</option><option>Food</option><option>Objects</option><option>Places</option><option>Movies & Entertainment</option><option>Sports</option><option>Technology</option><option>Nature</option><option>Professions</option><option>Brands</option><option>Abstract Concepts</option><option>Custom</option></select>
+        <label>Difficulty</label><div class="segmented" id="difficulty"><button class="selected" data-value="Easy">Easy</button><button data-value="Medium">Medium</button><button data-value="Hard">Hard</button></div>
+        <label>Word rounds</label><div class="round-picker"><button id="round-minus">−</button><strong id="round-value">2</strong><button id="round-plus">+</button><span class="muted">1–5 rounds</span></div>
+        <label>Custom words <span class="optional">OPTIONAL</span></label><textarea id="custom-words" rows="3" placeholder="Add words separated by commas or new lines. Used with Custom category."></textarea>
+        <div class="settings-note">◈ Exactly one imposter · Private voting · Offline discussion</div>
+        <button class="btn btn-primary full" id="start-game">Start game <span>↗</span></button>
+        <p class="tiny muted">At least 4 players are required.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="game-screen" class="screen">
+    <div class="game-top"><div><div class="section-kicker" id="game-category">CATEGORY</div><h2 id="phase-title">Your secret</h2></div><div class="round-badge">ROUND <b id="round-number">1</b><span>/</span><b id="round-total">2</b></div></div>
+    <div id="secret-card" class="secret-card"><div class="secret-label" id="secret-label">YOUR SECRET WORD</div><div class="secret-word" id="secret-word">••••••••</div><div class="secret-hint" id="secret-hint"></div><button class="reveal-btn" id="toggle-secret">Tap to reveal / hide</button></div>
+    <div id="word-phase" class="panel phase-panel">
+      <div class="phase-heading"><span class="phase-number">01</span><div><h3>Share one word</h3><p class="muted">Say your clue out loud, then submit it here.</p></div></div>
+      <div class="submit-row"><input id="word-input" maxlength="32" placeholder="Your one-word clue"><button class="btn btn-primary" id="submit-word">Submit</button></div>
+      <p id="submit-status" class="tiny muted">Your submission will appear for everyone.</p>
+    </div>
+    <div id="discussion-phase" class="panel phase-panel hidden"><div class="phase-heading"><span class="phase-number">02</span><div><h3>Discuss offline</h3><p class="muted">Everyone has submitted. Talk it out in person, then the host advances the game.</p></div></div><button class="btn btn-primary full host-only" id="advance-game">Continue ↗</button><p class="tiny muted host-only">Host controls the next phase.</p></div>
+    <div id="voting-phase" class="panel phase-panel hidden"><div class="phase-heading"><span class="phase-number">03</span><div><h3 id="vote-title">Who is the imposter?</h3><p class="muted">Choose one player. Your vote is private.</p></div></div><div id="vote-list" class="vote-list"></div><p id="vote-status" class="tiny muted">Votes are revealed after everyone votes.</p></div>
+    <div class="panel submissions-panel"><div class="panel-head"><div><h3>Clue board</h3><p class="muted">Words submitted by the group</p></div><span class="status-dot">● LIVE</span></div><div id="clue-board"></div></div>
+  </section>
+
+  <section id="results-screen" class="screen narrow">
+    <div class="result-symbol" id="result-symbol">✦</div><div class="section-kicker centered">ROUND COMPLETE</div><h2 id="result-title" class="centered">The imposter was caught!</h2><p id="result-subtitle" class="muted centered"></p>
+    <div class="reveal-result"><div class="muted tiny">THE SECRET WORD</div><strong id="result-word">—</strong><div class="muted tiny">IMPOSTER</div><strong id="result-imposter">—</strong><div class="muted tiny">HINT</div><span id="result-hint">—</span></div>
+    <div class="panel score-panel"><div class="panel-head"><h3>Room leaderboard</h3><span class="status-dot">UPDATED</span></div><div id="score-list"></div></div>
+    <button class="btn btn-primary full host-only" id="play-again">Play another game ↗</button>
+    <p class="tiny muted centered host-only">Everyone stays in the room. The host can configure the next game.</p>
+  </section>
+  <div id="toast" class="toast" role="status"></div>
+  <footer>WORDS OF DECEPTION <span>·</span> THINK FAST. BLEND IN.</footer>
+</main>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>
